@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export default function SignupPage() {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -21,7 +22,7 @@ export default function SignupPage() {
     setMessage('');
     
     try {
-      await signup(email, password);
+      await signup(name, email, password);
       setMessage('Account created successfully! Redirecting to login...');
       setTimeout(() => router.push('/login'), 1500);
     } catch (err: any) {
@@ -54,6 +55,18 @@ export default function SignupPage() {
             </div>
           )}
           <div className="rounded-md shadow-sm space-y-4">
+            <div>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="appearance-none relative block w-full px-3 py-3 border border-white/10 bg-black/20 placeholder-gray-500 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:z-10 sm:text-sm"
+                placeholder="Full Name"
+              />
+            </div>
             <div>
               <input
                 id="email-address"

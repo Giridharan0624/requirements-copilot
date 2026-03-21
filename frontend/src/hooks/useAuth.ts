@@ -19,8 +19,8 @@ export function useAuth() {
     return res;
   };
 
-  const signup = async (email: string, password: string) => {
-    return await authService.signup(email, password);
+  const signup = async (name: string, email: string, password: string) => {
+    return await authService.signup(name, email, password);
   };
 
   const logout = () => {

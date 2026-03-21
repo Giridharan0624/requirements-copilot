@@ -7,7 +7,7 @@ from core.security import hash_password, verify_password, create_access_token
 
 
 async def create_user(
-    email: str, password: str, db: AsyncSession
+    email: str, password: str, name: str, db: AsyncSession
 ) -> User:
     """Register a new user."""
     # Check if email already exists
@@ -19,7 +19,7 @@ async def create_user(
             detail="Email already registered",
         )
 
-    user = User(email=email, hashed_password=hash_password(password))
+    user = User(email=email, hashed_password=hash_password(password), name=name)
     db.add(user)
     await db.flush()
     await db.refresh(user)
@@ -39,5 +39,5 @@ async def authenticate_user(
             detail="Invalid email or password",
         )
 
-    token = create_access_token(data={"sub": str(user.id)})
+    token = create_access_token(data={"sub": str(user.id), "name": user.name})
     return token

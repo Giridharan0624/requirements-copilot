@@ -12,7 +12,7 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 @router.post("/signup", response_model=UserResponse, status_code=201)
 async def signup(body: UserCreate, db: AsyncSession = Depends(get_db)):
     """Register a new user account."""
-    user = await create_user(body.email, body.password, db)
+    user = await create_user(body.email, body.password, body.name, db)
     return user
 
 

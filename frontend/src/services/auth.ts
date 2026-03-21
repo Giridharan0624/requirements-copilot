@@ -1,8 +1,8 @@
 import api from './api';
 
 export const authService = {
-  async signup(email: string, password: string) {
-    const response = await api.post('/auth/signup', { email, password });
+  async signup(name: string, email: string, password: string) {
+    const response = await api.post('/auth/signup', { name, email, password });
     return response.data;
   },
 
