@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from typing import Any, Optional
+import asyncio
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
@@ -75,6 +76,13 @@ class BaseAgent:
                 logger.error(
                     f"[{self.name}] Error on attempt {attempt}: {e}"
                 )
+                if "429" in str(e) or "rate_limit" in str(e).lower():
+                    sleep_time = 3 * attempt
+                    logger.warning(f"[{self.name}] Rate limit detected. Sleeping {sleep_time}s...")
+                    await asyncio.sleep(sleep_time)
+                else:
+                    await asyncio.sleep(1)
+                    
                 if attempt == MAX_JSON_RETRIES:
                     raise
 

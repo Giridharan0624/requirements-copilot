@@ -32,6 +32,8 @@ export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('features');
   const [history, setHistory] = useState<any[]>([]);
   const [userName, setUserName] = useState('');
+  const [isDownloadingZip, setIsDownloadingZip] = useState(false);
+  const [currentHistoryId, setCurrentHistoryId] = useState<number | null>(null);
   const router = useRouter();
 
   const decodeToken = (token: string) => {
@@ -79,7 +81,11 @@ export default function DashboardPage() {
     try {
       const data = await generationService.generateSpecs(requirement);
       setResult(data);
-      fetchHistory(); // refresh list
+      const updatedHistory = await generationService.getHistory();
+      setHistory(updatedHistory); // refresh list
+      if (updatedHistory.length > 0) {
+        setCurrentHistoryId(updatedHistory[0].id);
+      }
     } catch (err: any) {
       setError(err.response?.data?.detail || 'An error occurred during generation.');
     } finally {
@@ -90,6 +96,7 @@ export default function DashboardPage() {
   const loadHistoryItem = async (id: number) => {
     setIsLoading(true);
     setError('');
+    setCurrentHistoryId(id);
     try {
       const data = await generationService.getHistoryItem(id);
       setRequirement(data.requirement);
@@ -98,6 +105,26 @@ export default function DashboardPage() {
       setError('Failed to load history item.');
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleDownloadAllZip = async () => {
+    if (!currentHistoryId) return;
+    setIsDownloadingZip(true);
+    setError('');
+    try {
+      const blob = await generationService.downloadSpecsZip(currentHistoryId);
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `specs_requirement_${currentHistoryId}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      setError('Failed to download ZIP file.');
+    } finally {
+      setIsDownloadingZip(false);
     }
   };
 
@@ -179,20 +206,36 @@ export default function DashboardPage() {
             </div>
           ) : result && (
             <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-              <div className="flex overflow-x-auto border-b border-white/10 bg-black/20">
-                {tabs.map(tab => (
+              <div className="flex items-center justify-between border-b border-white/10 bg-black/20 pr-4">
+                <div className="flex overflow-x-auto">
+                  {tabs.map(tab => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors whitespace-nowrap ${
+                        activeTab === tab.id 
+                          ? 'bg-blue-500/10 text-blue-400 border-b-2 border-blue-500' 
+                          : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
+                      }`}
+                    >
+                      <span>{tab.icon}</span> {tab.label}
+                    </button>
+                  ))}
+                </div>
+                {currentHistoryId && (
                   <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors whitespace-nowrap ${
-                      activeTab === tab.id 
-                        ? 'bg-blue-500/10 text-blue-400 border-b-2 border-blue-500' 
-                        : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
-                    }`}
+                    onClick={handleDownloadAllZip}
+                    disabled={isDownloadingZip}
+                    className="text-xs bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 border border-emerald-500/20 disabled:opacity-50 font-semibold shadow-inner"
+                    title="Download current breakdown as ZIP"
                   >
-                    <span>{tab.icon}</span> {tab.label}
+                    {isDownloadingZip ? '...' : (
+                       <>
+                         <span className="text-xs">📦</span> ZIP
+                       </>
+                    )}
                   </button>
-                ))}
+                )}
               </div>
               
               <div className="p-6">

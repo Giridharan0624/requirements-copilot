@@ -14,5 +14,12 @@ export const generationService = {
   async getHistoryItem(id: number) {
     const response = await api.get(`/history/${id}`);
     return response.data;
+  },
+
+  async downloadSpecsZip(id: number) {
+    const response = await api.get(`/history/${id}/download/zip`, {
+      responseType: 'blob',
+    });
+    return response.data;
   }
 };

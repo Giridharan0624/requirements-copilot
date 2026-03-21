@@ -26,7 +26,7 @@ class Settings:
     )
 
     # LLM
-    LLM_MODEL: str = os.getenv("LLM_MODEL", "llama3-70b-8192")
+    LLM_MODEL: str = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
     LLM_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.2"))
 
 
