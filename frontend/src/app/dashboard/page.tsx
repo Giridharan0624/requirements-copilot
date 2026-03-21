@@ -116,11 +116,13 @@ export default function DashboardPage() {
   return (
     <div className="h-screen flex flex-col bg-gray-900 text-white overflow-hidden">
       {/* Navbar */}
-      <nav className="bg-black/40 backdrop-blur-md border-b border-white/10 px-6 py-4 flex justify-between items-center z-50">
-        <div className="flex items-center gap-2">
-          <span className="text-2xl">🤖</span>
-          <h1 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-            Requirements Copilot
+      <nav className="bg-black/60 backdrop-blur-xl border-b border-white/5 px-6 py-4 flex justify-between items-center z-50 shadow-sm shadow-black/20">
+        <div className="flex items-center gap-3 group cursor-pointer">
+          <div className="p-2 bg-gradient-to-br from-blue-500/20 to-indigo-500/10 rounded-xl border border-white/10 shadow-inner group-hover:scale-105 transition-transform">
+            <span className="text-xl">🤖</span>
+          </div>
+          <h1 className="text-2xl font-display font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+            Requirements <span className="text-white font-normal">Copilot</span>
           </h1>
         </div>
         <div className="flex gap-4 items-center">

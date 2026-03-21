@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.vscode/
+.idea/
+
+# Local databases
+*.db
+copilot.db
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+*.log

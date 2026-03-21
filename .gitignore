@@ -1,8 +1,29 @@
-backend/.env
-.env
+# Dependencies
 node_modules/
+
+# Next.js Build Output
+.next/
+out/
+
+# Python Caches
 __pycache__/
-*.db
+*.py[cod]
+*$py.class
 .pytest_cache/
 .coverage
-*.pyc
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Local Databases
+*.db
+copilot.db
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
